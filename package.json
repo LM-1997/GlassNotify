@@ -1,0 +1,87 @@
+{
+  "name": "glass-notify",
+  "productName": "GlassNotify",
+  "version": "0.7.0",
+  "description": "集中接管 QQ / 微信 / 企业微信 / 钉钉通知的液态玻璃通知中心",
+  "main": "dist-electron/electron/main.js",
+  "author": "LM",
+  "license": "MIT",
+  "scripts": {
+    "gen:icon": "node scripts/gen-icon.js",
+    "build:listener": "cmd /c \"electron\\listener\\build-listener.cmd\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run gen:icon && npm run build:listener && npm run build:electron && npm run build:renderer",
+    "start": "electron .",
+    "test:toast": "electron . --send-test --auto-quit=35000",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@hicccc77/electron-liquid-glass": "^0.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^44.7.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.4"
+  },
+  "build": {
+    "appId": "lm.glassnotify",
+    "productName": "GlassNotify",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/@hicccc77/electron-liquid-glass/**"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/listener/NotificationListener.exe",
+        "to": "listener/NotificationListener.exe"
+      },
+      {
+        "from": "resources/sounds",
+        "to": "sounds"
+      },
+      {
+        "from": "resources/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "icon": "resources/icon.png",
+      "target": [
+        {
+          "target": "msi",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "GlassNotify-Setup-${version}.msi"
+    },
+    "portable": {
+      "artifactName": "GlassNotify-Portable-${version}.exe"
+    }
+  }
+}
