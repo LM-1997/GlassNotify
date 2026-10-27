@@ -2,4 +2,8 @@ node_modules/
 dist/
 dist-electron/
 electron/listener/NotificationListener.exe
+resources/icon-512.png
+resources/icon-32.png
+release/
+target/
 *.log
