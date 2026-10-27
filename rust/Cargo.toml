@@ -1,0 +1,13 @@
+[package]
+name = "glass-notify-core"
+version = "0.1.0"
+edition = "2021"
+description = "琉璃通知 Rust 移植 Stage 1：核心信号源（通知中心数据库 + 窗口标题未读数）"
+
+[dependencies]
+# SQLite：直链 winsqlite3.dll 的副本（rust/lib/sqlite3.dll），免 C 编译
+rusqlite = "0.32"
+
+[profile.release]
+lto = true
+strip = true
